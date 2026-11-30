@@ -13,3 +13,15 @@ GET http://localhost:8080/errortest
 ###
 
 POST http://localhost:8080/order/from-cart
+
+### 이커머스 로그인
+# ecommerceUsername과 ecommercePassword는 IntelliJ HTTP Client의 비공개 환경에 설정합니다.
+# @no-log
+POST http://localhost:8091/login
+Content-Type: application/x-www-form-urlencoded
+
+username={{ecommerceUsername}}&password={{ecommercePassword}}
+
+### 판매 위치를 Spatial Engine에 적재
+PUT http://localhost:8091/api/spatial/locations
+Accept: application/json

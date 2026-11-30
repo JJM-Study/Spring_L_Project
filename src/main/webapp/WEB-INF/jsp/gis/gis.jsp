@@ -1,11 +1,13 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+
 <section class="container mt-4">
     <p>GIS</p>
 
     <button type="button" id="btn-nearby">
-        input
+        Search
     </button>
 
     <div class="div-input-coordi">
@@ -13,10 +15,12 @@
         <input type="number" id="nn-count" min="1" step="1" value="5">
     </div>
 
-    <div class="div-map-container">
+    <div id='map' class="div-map-container" style="height: 600px;">
     </div>
 
 </section>
 
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script src="/js/gis/gis.js"></script>
