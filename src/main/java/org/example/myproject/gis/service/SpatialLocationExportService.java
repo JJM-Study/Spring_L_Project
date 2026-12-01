@@ -1,5 +1,6 @@
 package org.example.myproject.gis.service;
 
+import org.example.myproject.gis.client.SpatialEngineClient;
 import org.example.myproject.gis.dto.OutputGISDto;
 import org.example.myproject.gis.dto.OutputGISDto.NodeInfo.ShopInfo;
 import org.example.myproject.gis.dto.SpatialLocationExportDto;
@@ -15,15 +16,23 @@ import java.util.stream.Collectors;
 public class SpatialLocationExportService {
     private final SpatialLocationExportMapper mapper;
 
-    public SpatialLocationExportService(SpatialLocationExportMapper mapper) {
+    private final SpatialEngineClient engine;
+
+
+    public SpatialLocationExportService(SpatialLocationExportMapper mapper, SpatialEngineClient engine) {
         this.mapper = mapper;
+        this.engine = engine;
     }
 
     public List<SpatialLocationExportDto> findValidLocations() {
         return mapper.findValidLocations();
     }
 
-    public void attachSellingLocations(OutputGISDto result) {
+    public SpatialEngineClient.IndexStatus syncLocations() {
+        return engine.replace(findValidLocations());
+    }
+
+        public void attachSellingLocations(OutputGISDto result) {
         var nodes = result.getNearbyNodes();
         var ids = nodes.stream().flatMap(node -> node.getExternalId().stream()).distinct().toList();
         Map<String, ShopInfo> byId = ids.isEmpty() ? Map.of() : mapper.findSellingLocations(ids).stream()

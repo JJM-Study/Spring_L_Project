@@ -29,9 +29,14 @@ public class GISController {
         this.locations = locations;
     }
 
+//    @PutMapping("/api/spatial/locations")
+//    public SpatialEngineClient.IndexStatus syncLocations() {
+//        return engine.replace(locations.findValidLocations());
+//    }
+
     @PutMapping("/api/spatial/locations")
     public SpatialEngineClient.IndexStatus syncLocations() {
-        return engine.replace(locations.findValidLocations());
+        return locations.syncLocations();
     }
 
     @PostMapping("/nearby")

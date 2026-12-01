@@ -49,11 +49,12 @@ class SpatialLocationExportTest {
                 var builder = RestClient.builder();
                 var server = MockRestServiceServer.bindTo(builder).build();
                 var settings = new EngineApiProperties();
+                var engine = new SpatialEngineClient(builder, settings);
                 settings.setBaseUrl("http://engine");
                 settings.setSpatialPath("/api/v1/spatial");
                 settings.setClientId(3L);
                 settings.setApiKey("test-key");
-                var locations = new SpatialLocationExportService(session.getMapper(SpatialLocationExportMapper.class));
+                var locations = new SpatialLocationExportService(session.getMapper(SpatialLocationExportMapper.class), engine);
                 var mvc = MockMvcBuilders.standaloneSetup(new GISController(new SpatialEngineClient(builder, settings), locations)).build();
                 String base = "http://engine/api/v1/spatial/clients/3";
                 server.expect(requestTo(base + "/locations")).andExpect(method(HttpMethod.PUT))

@@ -1,0 +1,11 @@
+.my-marker {
+    filter: hue-rotate(-90deg);
+}
+
+.nearby-marker {
+
+}
+
+.nearby-marker.selected-marker {
+    filter: hue-rotate(145deg);
+}

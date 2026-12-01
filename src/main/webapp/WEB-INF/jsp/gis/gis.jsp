@@ -3,6 +3,8 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 
+<link rel="stylesheet" href="/css/gis/gis.css">
+
 <section class="container mt-4">
     <p>GIS</p>
 

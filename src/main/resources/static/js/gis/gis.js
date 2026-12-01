@@ -10,7 +10,7 @@ const markers = L.layerGroup();
 
 
 const btnNearby = document.getElementById('btn-nearby');
-
+let selectedMarker;
 
 btnNearby.addEventListener("click", ()=> {
     leafletFlow(lat, lon, 19);
@@ -46,13 +46,70 @@ async function nearby() {
 }
 
 // 내 위치 주변 nearby 마커
-function renderMakers(data, markers) {
+function renderNearbyMakers(data, markers) {
+
 
     data.nearby_nodes.forEach(node => {
-        L.marker([node.lat, node.lon])
-        .addTo(markers);
+
+        selectedMarker = null;
+
+        const marker = L.marker([node.lat, node.lon]);
+
+        marker.addTo(markers);
+
+        marker.getElement().classList.add('nearby-marker');
+
+        const content = document.createElement('div');
+
+        content.style.whiteSpace = 'pre';
+
+        content.textContent = `${node.shop_info[0]?.shop_name}\n${node.distance.toFixed(2)} km`;
+
+        marker.bindTooltip(content);
+
+
+        marker.bindPopup(content.cloneNode(true), {
+               closeOnClick : false,
+               autoClose: true
+        });
+
+
+
+        marker.on('popupopen',() => {
+        // 클릭 시에 목적지에 대한 distance 보이게 하고, 줌인 하고.
+        // nearby_locations -> distance_km
+        // Digital E-commerce에서 nearby 반환 시 external_id에 맞춰서 위치 기타 정보 가져오게 하고.
+
+            marker.unbindTooltip();
+
+            marker.getElement().classList.add('selected-marker');
+
+
+            selectedMarker = marker;
+//            marker.bindPopup(content.cloneNode(true));
+//
+//                    console.log("selectedMarker :", selectedMarker);
+
+
+        });
+
+        marker.on('popupclose', () => {
+
+        selectedMarker.getElement().classList.remove('selected-marker');
+
+        marker.bindTooltip(content);
+
+        if (selectedMarker == marker) {
+                selectedMarker = null;
+        }
+    })
+
+//        marker.on('dbClick',() => {
+////             map.setView(marker.getLatLng(), 30);
+//
 
     });
+
 
 }
 
@@ -82,6 +139,11 @@ function renderMyMarker(lat, lon, markers) {
 // leaf
 async function leafletFlow(lat, lon, zoom) {
 
+//    myIcon = L.icon({
+//        iconUri: '',
+//
+//    })
+
     map.setView([lat, lon], zoom);
 
     markers.clearLayers();
@@ -92,7 +154,8 @@ async function leafletFlow(lat, lon, zoom) {
 
     const titleLayer = new L.TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     {
-        maxZoom : 19,
+        maxNativeZoom: 19,
+        maxZoom : 30,
         attribution : '&copy; Spatial Engine'
     });
 
@@ -102,7 +165,7 @@ async function leafletFlow(lat, lon, zoom) {
 
     const data = await nearby();
 
-    renderMakers(data, markers);
+    renderNearbyMakers(data, markers);
 
 
 
