@@ -7,6 +7,7 @@
 
 <section class="container mt-4">
     <p>GIS</p>
+    <a href="<c:url value='/gis3d/maplibre.html'/>">판매처 입체 지도</a>
 
     <button type="button" id="btn-nearby">
         Search

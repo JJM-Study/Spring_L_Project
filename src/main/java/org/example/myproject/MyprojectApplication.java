@@ -7,8 +7,10 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
+@EnableScheduling
 public class MyprojectApplication {
 
     private Logger logger = LogManager.getLogger(MyprojectApplication.class);
@@ -18,13 +20,13 @@ public class MyprojectApplication {
 
     }
 
-    @Bean
-    public ApplicationRunner spatialInitializer(SpatialLocationExportService locations) {
-        return args -> {
-            var status = locations.syncLocations();
-
-            logger.info("Spatial Engine initialized: {}", status);
-        };
-    }
+//    @Bean
+//    public ApplicationRunner spatialInitializer(SpatialLocationExportService locations) {
+//        return args -> {
+//            var status = locations.syncLocations();
+//
+//            logger.info("Spatial Engine initialized: {}", status);
+//        };
+//    }
 
 }

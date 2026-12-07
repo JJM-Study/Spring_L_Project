@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>서울 판매처 지도</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.9.0/dist/maplibre-gl.css">
+    <link rel="stylesheet" href="./maplibre.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>서울 판매처 지도</h1>
+            <a href="./index.html">Three.js 모형 보기 ↗</a>
+        </header>
+        <aside aria-label="판매처 탐색">
+            <section id="node-details" aria-labelledby="node-title" hidden>
+                <h2 id="node-title">선택한 위치</h2>
+                <ul id="node-shops"></ul>
+                <p id="node-summary"></p>
+                <a id="node-map" target="_blank" rel="noopener noreferrer">OpenStreetMap에서 확인 ↗</a>
+            </section>
+            <h2>주변 판매처</h2>
+            <p id="status" role="status">판매처를 불러오는 중…</p>
+            <ul id="results"></ul>
+        </aside>
+        <section class="map-area" aria-label="판매처 지도">
+            <div id="map"></div>
+            <div class="actions">
+                <button id="overview" type="button" disabled>전체 위치</button>
+                <button id="tilt" type="button" aria-pressed="false" disabled>입체 보기</button>
+            </div>
+            <p id="map-status" role="status" hidden></p>
+        </section>
+    </main>
+    <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.9.0/dist/maplibre-gl.js"></script>
+    <script type="module" src="./maplibre.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+:root { font-family: system-ui, sans-serif; color: #213b34; background: #f8faf7; }
+body { margin: 0; }
+main { display: grid; height: 100dvh; grid-template: "header header" auto "list map" minmax(0,1fr) / clamp(240px,24vw,340px) 1fr; }
+header { grid-area: header; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; background: #193d34; color: #fff; }
+h1 { margin: 0; font-size: clamp(18px,2vw,24px); }
+h2 { margin: 0; font-size: 17px; }
+a { color: inherit; }
+header a { font-size: 13px; text-underline-offset: 4px; }
+aside { grid-area: list; overflow: auto; padding: 22px 18px; border-right: 1px solid #cbd7d0; }
+#status, #node-summary { color: #53685e; font-size: 13px; line-height: 1.6; }
+#results, #node-shops { list-style: none; padding: 0; }
+button { cursor: pointer; color: inherit; font: inherit; }
+button:disabled { opacity: .55; cursor: default; }
+#results button { display: grid; width: 100%; gap: 4px; padding: 12px 10px; border: 0; border-bottom: 1px solid #d9e2dc; background: transparent; text-align: left; }
+#results button:hover, #results button[aria-pressed="true"] { background: #e3eee7; }
+#results small { color: #52665d; }
+#node-details { padding: 14px; margin-bottom: 22px; border-left: 3px solid #b04c2b; background: #fff; overflow-wrap: anywhere; }
+#node-details a, #node-shops { font-size: 13px; line-height: 1.6; }
+#node-shops li + li { margin-top: 10px; }
+.map-area { grid-area: map; min-width: 0; position: relative; }
+#map { position: absolute; inset: 0; background: #e8ede7; }
+.actions { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; }
+.actions button { border: 1px solid #a8b8ae; background: #fff; border-radius: 6px; padding: 8px 12px; font-size: 13px; }
+.actions button[aria-pressed="true"] { background: #245345; color: #fff; }
+.shop-pin { width: 26px; height: 26px; border: 3px solid white; border-radius: 50%; background: #b54a25; box-shadow: 0 1px 5px #0006; }
+.shop-pin[aria-pressed="true"] { background: #183e33; outline: 3px solid #fff9; }
+#map-status { position: absolute; left: 12px; top: 52px; max-width: 85%; background: white; padding: 8px; font-size: 13px; }
+@media (max-width: 680px) {
+    main { grid-template: "header" auto "map" minmax(0, 1fr) "list" minmax(0, 32%) / 1fr; }
+    header { padding: 12px 14px; }
+    aside { padding: 12px 14px; border-top: 1px solid #cbd7d0; }
+}

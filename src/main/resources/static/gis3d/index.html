@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>주변 상점 3D</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; color: #243533; background: #f7f8f3; font-family: system-ui, sans-serif; }
+        main { display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; }
+        header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(16px, 4vw, 40px); border-bottom: 1px solid #d5ddd2; }
+        h1 { margin: 0; font-size: 1.35rem; }
+        #status { margin: 4px 0 0; color: #4b615b; font-size: .9rem; }
+        .view-switch { display: flex; flex-wrap: wrap; gap: 6px; }
+        button { padding: 7px 13px; border: 1px solid #708378; border-radius: 7px; background: #fff; color: #243533; font: inherit; cursor: pointer; }
+        button[aria-pressed="true"] { background: #274a40; border-color: #274a40; color: #fff; }
+        button:disabled { opacity: .55; cursor: default; }
+        #view { min-height: 0; position: relative; }
+        #node-details { position: absolute; z-index: 1; left: 12px; bottom: 12px; width: min(340px, calc(100% - 24px)); max-height: 45%; overflow: auto; padding: 14px; border: 1px solid #b8c8be; border-radius: 8px; background: #fff; }
+        #node-details h2 { font-size: 1rem; margin: 0; }
+        #node-details button { float: right; }
+        #node-details ul { clear: both; padding-left: 20px; }
+        #node-details li + li { margin-top: 8px; }
+        #node-map { color: #274a40; }
+        canvas { display: block; width: 100%; height: 100%; }
+        footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 8px clamp(16px, 4vw, 40px); border-top: 1px solid #d5ddd2; font-size: .8rem; }
+        footer a { color: inherit; }
+    </style>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <main>
+        <header>
+            <div>
+                <h1>주변 상점 3D</h1>
+                <p id="status" role="status">3D 화면을 여는 중…</p>
+            </div>
+            <div class="view-switch" role="group" aria-label="보기 전환">
+                <a href="./maplibre.html" style="align-self:center; color:#274a40">판매처 입체 지도</a>
+                <button id="district" type="button" aria-pressed="false" disabled>동대문 모형</button>
+                <button id="overview" type="button" aria-pressed="false" disabled>검색 결과 전체</button>
+            </div>
+        </header>
+        <div id="view">
+            <section id="node-details" aria-labelledby="node-title" hidden>
+                <button type="button" id="close-node" aria-label="판매처 정보 닫기">닫기</button>
+                <h2 id="node-title">선택한 위치의 판매처</h2>
+                <p id="node-summary"></p>
+                <a id="node-map" target="_blank" rel="noopener noreferrer">OpenStreetMap에서 좌표 확인</a>
+                <ul id="node-shops"></ul>
+            </section>
+        </div>
+        <footer>
+            <span>드래그로 회전 · 스크롤로 확대 · 주황색 핀을 클릭해 상점 확인</span>
+            <span id="district-credit" hidden>평면 지형 · 도로 폭과 일부 건물 높이는 추정 · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span>
+        </footer>
+    </main>
+    <script type="module">
+        const debugMode = new URLSearchParams(window.location.search).get('debug') === '1';
+        const sceneModule = debugMode ? './scene-test.js' : './scene.js';
+        import(sceneModule).catch(error => {
+            document.querySelector('#status').textContent = '3D 화면을 열 수 없습니다. ' + error.message;
+        });
+    </script>
+</body>
+</html>
